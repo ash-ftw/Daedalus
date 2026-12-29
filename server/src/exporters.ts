@@ -105,8 +105,9 @@ function svgForObject(object: CanvasObjectPayload) {
 }
 
 export function boardToSvg(board: BoardSnapshot) {
-  const maxRight = Math.max(960, ...board.objects.map((object) => objectBounds(object).left + objectBounds(object).width + 80));
-  const maxBottom = Math.max(640, ...board.objects.map((object) => objectBounds(object).top + objectBounds(object).height + 80));
+  const bounds = board.objects.map(drawingBounds);
+  const maxRight = Math.max(960, ...bounds.map((bound) => bound.left + bound.width + 80));
+  const maxBottom = Math.max(640, ...bounds.map((bound) => bound.top + bound.height + 80));
   const objects = board.objects.map(svgForObject).join("\n  ");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(maxRight)}" height="${Math.ceil(maxBottom)}" viewBox="0 0 ${Math.ceil(
