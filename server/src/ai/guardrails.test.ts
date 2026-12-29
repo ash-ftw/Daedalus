@@ -25,6 +25,21 @@ test("rejects oversized image snapshots", () => {
   }
 });
 
+test("rejects a long image snapshot without a data URL prefix", () => {
+  assert.throws(
+    () => moderateImageDataUrl("a".repeat(8_000_000)),
+    { message: "Canvas snapshot must be a base64 image data URL" }
+  );
+});
+
+test("accepts a small valid PNG data URL", () => {
+  assert.doesNotThrow(() =>
+    moderateImageDataUrl(
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+    )
+  );
+});
+
 test("allows text when no moderation terms are configured", () => {
   assert.doesNotThrow(() => moderateText("A plain diagram explanation."));
 });
