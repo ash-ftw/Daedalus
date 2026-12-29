@@ -53,12 +53,21 @@ export function verifyToken(token: string | undefined, secret: string): AuthPrin
   }
 
   try {
-    const principal = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as AuthPrincipal;
-    if (principal.exp < Math.floor(Date.now() / 1000)) {
+    const principal = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as unknown;
+    if (typeof principal !== "object" || principal === null || Array.isArray(principal)) {
       return null;
     }
 
-    return principal;
+    const candidate = principal as AuthPrincipal;
+    if (typeof candidate.exp !== "number" || !Number.isFinite(candidate.exp)) {
+      return null;
+    }
+
+    if (candidate.exp < Math.floor(Date.now() / 1000)) {
+      return null;
+    }
+
+    return candidate;
   } catch {
     return null;
   }
