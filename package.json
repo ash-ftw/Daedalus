@@ -18,7 +18,7 @@
     "dev:server": "tsx watch server/src/index.ts",
     "build": "tsc --noEmit && vite build",
     "check": "tsc --noEmit",
-    "test": "node --import tsx --test server/src/auth/tokens.test.ts server/src/ai/guardrails.test.ts",
+    "test": "node --import tsx --test server/src/auth/tokens.test.ts server/src/ai/guardrails.test.ts server/src/exporters.test.ts",
     "start": "tsx server/src/index.ts"
   },
   "dependencies": {
