@@ -32,6 +32,10 @@ export function moderateImageDataUrl(imageDataUrl?: string) {
     return;
   }
 
+  if (!/^data:image\/[a-z0-9.+-]+;base64,/i.test(imageDataUrl)) {
+    throw new Error("Canvas snapshot must be a base64 image data URL");
+  }
+
   const maxBytes = Number(process.env.AI_MAX_IMAGE_BYTES ?? 7_500_000);
   const base64 = imageDataUrl.split(",")[1] ?? "";
   const approximateBytes = Math.floor((base64.length * 3) / 4);
